@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIVA Preparation Guide – Najeeb Ahmed Bhuiyan</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161921;
+    --bg3: #1e2130;
+    --border: #2a2f45;
+    --accent: #4f8ef7;
+    --accent2: #6ee7b7;
+    --accent3: #f7c948;
+    --accent4: #f87171;
+    --accent5: #c084fc;
+    --text: #e8eaf0;
+    --text2: #9099b5;
+    --text3: #6b7294;
+    --radius: 10px;
+    --radius2: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; line-height: 1.7; }
+
+  /* HEADER */
+  header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 24px 32px; position: sticky; top: 0; z-index: 100; }
+  header h1 { font-size: 20px; font-weight: 700; color: var(--accent); letter-spacing: -0.3px; }
+  header p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  /* NAV TABS */
+  nav { display: flex; gap: 6px; overflow-x: auto; padding: 16px 32px; background: var(--bg2); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  nav button { background: var(--bg3); border: 1px solid var(--border); color: var(--text2); padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; white-space: nowrap; transition: all 0.2s; font-weight: 500; }
+  nav button:hover { border-color: var(--accent); color: var(--text); }
+  nav button.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  h2 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 20px; border-left: 4px solid var(--accent); padding-left: 14px; }
+  h3 { font-size: 16px; font-weight: 600; color: var(--accent2); margin: 24px 0 10px; }
+
+  /* EXPLANATION BOX */
+  .script-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius2); padding: 24px; margin-bottom: 20px; }
+  .script-box .label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--accent3); text-transform: uppercase; margin-bottom: 12px; }
+  .script-box p { color: var(--text); line-height: 1.85; margin-bottom: 10px; }
+  .script-box p:last-child { margin-bottom: 0; }
+  .highlight { color: var(--accent); font-weight: 600; }
+  .highlight2 { color: var(--accent2); font-weight: 600; }
+  .highlight3 { color: var(--accent3); font-weight: 600; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius2); padding: 18px; }
+  .card .card-title { font-size: 13px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .card .card-val { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .card .card-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* Q&A ACCORDION */
+  .qa-category { margin-bottom: 32px; }
+  .cat-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .cat-badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+  .cat-badge.thesis { background: rgba(79,142,247,0.15); color: var(--accent); }
+  .cat-badge.iot { background: rgba(110,231,183,0.15); color: var(--accent2); }
+  .cat-badge.semiconductor { background: rgba(247,201,72,0.15); color: var(--accent3); }
+  .cat-badge.embedded { background: rgba(248,113,113,0.15); color: var(--accent4); }
+  .cat-badge.rtos { background: rgba(192,132,252,0.15); color: var(--accent5); }
+  .cat-badge.robotics { background: rgba(79,142,247,0.15); color: #60d9fa; }
+  .cat-badge.mcu { background: rgba(253,186,116,0.15); color: #fb923c; }
+
+  .qa-item { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; }
+  .qa-q { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 18px; cursor: pointer; background: var(--bg2); transition: background 0.15s; }
+  .qa-q:hover { background: var(--bg3); }
+  .qa-q .q-text { font-weight: 500; color: var(--text); font-size: 14.5px; line-height: 1.5; }
+  .qa-q .q-num { font-size: 11px; font-weight: 700; color: var(--text3); min-width: 28px; padding-top: 2px; }
+  .qa-q .arrow { color: var(--text3); font-size: 16px; min-width: 16px; margin-top: 2px; transition: transform 0.2s; }
+  .qa-item.open .arrow { transform: rotate(90deg); }
+  .qa-a { display: none; padding: 16px 18px; background: var(--bg3); border-top: 1px solid var(--border); color: var(--text); font-size: 14px; line-height: 1.8; }
+  .qa-item.open .qa-a { display: block; }
+  .qa-a code { background: rgba(79,142,247,0.12); color: var(--accent); padding: 1px 6px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 13px; }
+  .qa-a ul { padding-left: 18px; margin-top: 8px; }
+  .qa-a li { margin-bottom: 5px; }
+  .qa-a strong { color: var(--accent2); font-weight: 600; }
+  .qa-a .formula { background: var(--bg2); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; font-family: 'Consolas', monospace; font-size: 13px; color: var(--accent3); margin: 10px 0; }
+
+  /* TIP BOX */
+  .tip { background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.25); border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; font-size: 14px; color: var(--text); }
+  .tip strong { color: var(--accent); }
+
+  .warn { background: rgba(247,201,72,0.08); border: 1px solid rgba(247,201,72,0.25); border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; font-size: 14px; color: var(--text); }
+  .warn strong { color: var(--accent3); }
+
+  /* FLOW DIAGRAM */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; }
+  .flow-box { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; font-size: 13px; font-weight: 600; color: var(--text); text-align: center; min-width: 110px; }
+  .flow-box.blue { border-color: var(--accent); color: var(--accent); }
+  .flow-box.green { border-color: var(--accent2); color: var(--accent2); }
+  .flow-box.yellow { border-color: var(--accent3); color: var(--accent3); }
+  .flow-box.red { border-color: var(--accent4); color: var(--accent4); }
+  .flow-arrow { color: var(--text3); font-size: 20px; }
+
+  /* SEARCH */
+  .search-wrap { margin-bottom: 20px; }
+  .search-wrap input { width: 100%; background: var(--bg2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: var(--radius); font-size: 14px; outline: none; }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--text3); }
+
+  /* COUNT BADGE */
+  .count-badge { background: var(--bg3); border: 1px solid var(--border); padding: 4px 10px; border-radius: 20px; font-size: 12px; color: var(--text2); margin-bottom: 20px; display: inline-block; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 16px; }
+    main { padding: 20px 16px 60px; }
+    header { padding: 16px 20px; }
+    .card-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>VIVA Preparation Guide</h1>
+  <p>Lecturer (EEE / IoT / Embedded Systems / Robotics) — Daffodil International University</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('intro')">📋 Thesis Explanation</button>
+  <button onclick="showTab('thesis-qa')">🤖 Thesis Questions</button>
+  <button onclick="showTab('iot')">📡 IoT Questions</button>
+  <button onclick="showTab('semiconductor')">⚡ Semiconductors</button>
+  <button onclick="showTab('embedded')">🔧 Embedded Systems</button>
+  <button onclick="showTab('rtos')">⏱ RTOS / OS Concepts</button>
+  <button onclick="showTab('mcu')">💾 MCU / MPU</button>
+  <button onclick="showTab('robotics')">🦾 Robotics</button>
+</nav>
+
+<main>
+
+<!-- ======== THESIS EXPLANATION ======== -->
+<div id="intro" class="section active">
+  <h2>How to Explain Your Thesis</h2>
+
+  <div class="tip">
+    <strong>Pro Tip:</strong> Start with the big problem, then explain your solution, then show results. Never dive into technical jargon immediately — hook the board with the "why" first.
+  </div>
+
+  <div class="card-grid">
+    <div class="card"><div class="card-title">Recognition Accuracy</div><div class="card-val">99.9%</div><div class="card-sub">Right-hand TinyML classifier</div></div>
+    <div class="card"><div class="card-title">Inference Latency</div><div class="card-val">1 ms</div><div class="card-sub">On-device, int8 quantized</div></div>
+    <div class="card"><div class="card-title">Directional Accuracy</div><div class="card-val">93.5%</div><div class="card-sub">Left-hand mobile base control</div></div>
+    <div class="card"><div class="card-title">End-to-End Latency</div><div class="card-val">&lt;100 ms</div><div class="card-sub">Gesture to manipulator motion</div></div>
+    <div class="card"><div class="card-title">Flash Memory</div><div class="card-val">17.9 KB</div><div class="card-sub">int8 model (19% reduction)</div></div>
+    <div class="card"><div class="card-title">DOF</div><div class="card-val">7</div><div class="card-sub">Kinova Gen3 Manipulator</div></div>
+  </div>
+
+  <div class="script-box">
+    <div class="label">Opening Statement (30 seconds)</div>
+    <p>My thesis presents a <span class="highlight">bimanual gesture-based control system</span> for a mobile manipulator robot — a robot that can both move around and pick up objects. The core challenge I addressed is: how can we control such a complex robot <span class="highlight2">intuitively, in real-time, without heavy computation</span>, and without depending on cameras or electrodes?</p>
+    <p>The answer I propose uses <span class="highlight3">both hands simultaneously</span> — just like how humans naturally use both hands to perform coordinated tasks — combined with machine learning that runs on a tiny microcontroller.</p>
+  </div>
+
+  <div class="script-box">
+    <div class="label">Explaining the System Architecture</div>
+    <p>The system has two sides. The <span class="highlight">left hand</span> controls the mobile base — the wheel-based platform. We attached an <span class="highlight2">ADXL335 accelerometer</span> and two <span class="highlight3">flex sensors</span> to a glove connected to an Arduino Nano. When you tilt your hand forward, the robot moves forward. Tilt left — robot turns left. Bending your index finger speeds it up; bending the middle finger slows it down. These tilts are converted to pitch and roll angles using simple trigonometric formulas, and then mapped to velocity commands.</p>
+    <p>The <span class="highlight">right hand</span> controls the robotic arm — a 7 degree-of-freedom Kinova Gen3 manipulator. Here I used an <span class="highlight2">Arduino Nano 33 BLE Sense</span>, which has a built-in IMU — an Inertial Measurement Unit that measures acceleration, rotation, and magnetic field across 9 axes simultaneously. The user performs specific gestures like drawing a circle in the air, moving the hand up-down, or tracing a rectangle. These gestures are <span class="highlight3">recognized in real-time using TinyML</span> — machine learning deployed on the microcontroller itself.</p>
+  </div>
+
+  <div class="script-box">
+    <div class="label">Explaining the TinyML Pipeline</div>
+    <p>The question is — how does the microcontroller recognize gestures? The IMU produces raw signals — like waveforms — from 9 axes over a 2-second time window, giving us 200 samples. We then apply a <span class="highlight">Fast Fourier Transform (FFT)</span> to convert these time-domain signals into the frequency domain. This helps the system understand the periodic nature of each gesture — because each gesture has a unique spectral fingerprint.</p>
+    <p>From each axis we extract <span class="highlight2">13 features</span> — 8 spectral and 5 statistical (mean, RMS, variance, skewness, kurtosis) — giving us 117 features per gesture window. These features feed into a <span class="highlight3">small fully connected neural network</span> with just three hidden layers. This network classifies among 7 gesture classes with 99.9% accuracy.</p>
+    <p>To make it deployable on the microcontroller, we applied <span class="highlight">int8 quantization</span> — converting the model's parameters from 32-bit floats to 8-bit integers. This reduced RAM usage by 15% and flash by 19%, while maintaining nearly identical accuracy. The inference takes just 1 millisecond on the device.</p>
+  </div>
+
+  <div class="script-box">
+    <div class="label">Explaining the ROS Integration</div>
+    <p>Both controllers communicate with a central computer running <span class="highlight">ROS 2 Jazzy</span> — Robot Operating System. ROS acts as the middleware — the communication backbone — that connects sensor data, processing nodes, and actuator commands. The mobile base is simulated in <span class="highlight2">Gazebo Harmonic</span>, and the manipulator is visualized in <span class="highlight3">RViz with MoveIt 2</span> for motion planning. When the right-hand system classifies a gesture, it triggers a predefined trajectory in MoveIt 2, which plans a collision-free path for the arm to execute.</p>
+  </div>
+
+  <div class="script-box">
+    <div class="label">Explaining the Contribution and Significance</div>
+    <p>What makes our work stand out? Most gesture control systems are either <span class="highlight">vision-based</span> — which fail under poor lighting or occlusions — or <span class="highlight2">EMG-based</span> — which degrade with muscle fatigue. We avoided both. Our wearable, sensor-based approach works in any environment. And unlike single-hand systems, our <span class="highlight3">bimanual design</span> allows simultaneous navigation and manipulation — the way humans naturally work — significantly improving efficiency. The system runs on hardware costing just a few dollars, is fully open-source, and achieves accuracy that rivals or exceeds expensive commercial systems.</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-box blue">IMU / Flex Sensors</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box green">FFT Feature Extraction</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box yellow">TinyML Classifier</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box red">ROS 2 Node</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box blue">MoveIt 2 / Gazebo</div>
+  </div>
+
+  <div class="warn">
+    <strong>Common Mistake:</strong> Don't rush through the architecture. If they look confused, slow down and use analogies. For example: "Think of ROS as a postal system — different parts of the robot are like addresses, and messages are the letters sent between them."
+  </div>
+</div>
+
+<!-- ======== THESIS Q&A ======== -->
+<div id="thesis-qa" class="section">
+  <h2>Thesis-Based Questions</h2>
+  <div class="count-badge">38 questions</div>
+  <div id="thesis-list">
+
+    <div class="qa-category">
+      <div class="cat-header"><span class="cat-badge thesis">Core Concept</span></div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text">What is the main problem you are trying to solve in your thesis?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">Existing gesture control systems for mobile manipulators suffer from three core problems: <strong>vision-based systems</strong> fail in poor lighting or with occlusions, <strong>EMG systems</strong> degrade with muscle fatigue, and <strong>DNN-based systems</strong> require heavy computation. My thesis solves all three by using wearable inertial and flex sensors with TinyML — enabling reliable, real-time, low-power gesture recognition independent of the environment.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text">Why did you choose a bimanual (dual-hand) approach?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">Humans naturally use both hands simultaneously for coordinated tasks. A bimanual approach mirrors this natural behavior, reducing cognitive load. It also allows <strong>simultaneous navigation and manipulation</strong> — the left hand steers the mobile base while the right hand controls the arm — which single-hand systems cannot do efficiently. This improves operational throughput, especially in industrial or search-and-rescue scenarios.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q3</span>
+          <span class="q-text">What is TinyML and why did you use it?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">TinyML refers to deploying machine learning models on microcontrollers and edge devices with very limited resources — typically kilobytes of RAM and flash. I used it because: <ul><li>It enables real-time inference without sending data to a cloud server</li><li>It dramatically reduces latency (1 ms on-device vs. hundreds of ms over network)</li><li>It reduces power consumption, enabling battery-powered wearables</li><li>It preserves data privacy since all processing is local</li></ul> The Arduino Nano 33 BLE Sense has only 256 KB flash — TinyML models must fit within these constraints.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q4</span>
+          <span class="q-text">Explain how pitch and roll are calculated from accelerometer data.</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">The ADXL335 measures acceleration along three axes ax, ay, az. Pitch (θ) represents tilt along the x-axis direction and roll (φ) along the y-axis:
+          <div class="formula">θ = arctan(ax / √(ay² + az²))
+φ = arctan(ay / √(ax² + az²))</div>
+          These angles represent the inclination of the hand. A threshold of ±15° is applied to trigger directional commands, and a dead zone of ±5° prevents accidental commands from small hand tremors during rest.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q5</span>
+          <span class="q-text">What is FFT and why did you apply it to the gesture data?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">FFT (Fast Fourier Transform) converts a signal from the time domain to the frequency domain. Gestures like "circle" or "up-down" produce periodic, rhythmic signals in the IMU. FFT reveals the frequency components — the spectral fingerprint — of each gesture, which are much more discriminative than raw time-domain data alone.
+          <div class="formula">X[k] = Σ x[n] · e^(-j2πkn/N), k = 0, 1, ..., N-1</div>
+          A 16-point FFT was applied giving a frequency resolution of 100/16 = 6.25 Hz. Combined with time-domain statistics, this hybrid feature set of 117 features per window gives the classifier rich, compact information to work with.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q6</span>
+          <span class="q-text">Why did you choose int8 quantization? What are the trade-offs?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a"><strong>int8 quantization</strong> maps 32-bit floating point weights to 8-bit integers using a scale and zero-point. Benefits: <ul><li>4× reduction in model size</li><li>Faster inference on MCUs that lack FPUs (floating-point units)</li><li>Lower RAM and flash usage (RAM: 2.0→1.7 KB; Flash: 22.1→17.9 KB)</li><li>Inference time halved: 2 ms → 1 ms</li></ul> Trade-off: slight accuracy loss — validation accuracy drops from 1.0000 to 0.9988. In our case this is negligible but in safety-critical applications a higher precision model might be needed.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q7</span>
+          <span class="q-text">What is the LSM9DS1 and why did you use it for gesture recognition?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">LSM9DS1 is a 9-axis IMU (Inertial Measurement Unit) manufactured by STMicroelectronics. It integrates a 3-axis accelerometer, 3-axis gyroscope, and 3-axis magnetometer in a single chip. We used it because it provides rich multi-axis motion data — 9 simultaneous data streams — giving the ML classifier comprehensive information about hand orientation, rotation speed, and magnetic heading. The Arduino Nano 33 BLE Sense has this IMU built-in, making it a cost-effective choice for wearable gesture recognition.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q8</span>
+          <span class="q-text">What is ROS 2 and what role does it play in your system?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">ROS 2 (Robot Operating System 2) is a middleware framework for robotic software development. It provides a <strong>publisher-subscriber communication model</strong> where different software nodes exchange data through topics. In my system: <ul><li>Sensor data nodes parse serial data from the Arduino and publish to ROS topics</li><li>The mobile base subscribes to <code>/cmd_vel</code> to receive velocity commands</li><li>The gesture controller node triggers MoveIt 2 service calls for arm trajectories</li><li>Gazebo Harmonic simulates the physical world while RViz visualizes it</li></ul> ROS 2 Jazzy was chosen for its improved real-time capabilities over ROS 1.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q9</span>
+          <span class="q-text">What is MoveIt 2 and how does it plan trajectories?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">MoveIt 2 is the ROS 2 motion planning framework. It uses the <strong>OMPL (Open Motion Planning Library)</strong> for sampling-based motion planning and the <strong>KDL (Kinematics and Dynamics Library)</strong> IK solver for inverse kinematics. When a gesture is recognized, my system calls a MoveIt 2 service with a predefined target joint configuration. MoveIt 2 then: plans a collision-free path, checks against the planning scene, and executes the trajectory on the Kinova Gen3 arm through the <code>MoveGroupInterface</code>. Velocity and acceleration scaling were set conservatively to 0.1 and 0.05 for safety.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q10</span>
+          <span class="q-text">Why does your manipulator need a home pose before every trajectory?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">The 7-DOF Kinova Gen3 has redundant kinematics, meaning multiple joint configurations can achieve the same end-effector pose. This redundancy creates <strong>IK singularities</strong> — configurations where small changes in pose require large joint movements, causing planner failures. By always returning to a known, collision-free home pose first, the IK solver starts from a well-conditioned configuration, improving planning reliability. This adds 3.3 seconds overhead per cycle but guarantees 100% collision avoidance in our tests. Future work could use <code>RRTConnect</code> or <code>CHOMP</code> planners with intermediate waypoints to eliminate this dependency.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q11</span>
+          <span class="q-text">How did you handle noise in the sensor data?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">Multiple noise mitigation strategies were applied: <ul><li><strong>Analog low-pass filtering</strong> on accelerometer output to remove high-frequency noise</li><li><strong>Dead zones</strong> (±5° for tilt) to prevent micro-tremors from triggering commands</li><li><strong>Thresholding and debouncing</strong> for flex sensor readings</li><li><strong>Edge Impulse pre-processing</strong> with scale factor=1 and decimation ratio=1 to normalize signals before FFT</li><li>The FFT itself inherently averages across a 2-second window, smoothing transient noise</li></ul></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q12</span>
+          <span class="q-text">What are the limitations of your system and how would you improve it?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">Key limitations: <ul><li><strong>Predefined trajectories</strong>: the arm targets fixed poses, not dynamic object locations</li><li><strong>10 m Bluetooth range</strong>: limits use in large environments like warehouses</li><li><strong>User variability</strong>: hand size or gesture speed differences can reduce accuracy</li><li><strong>7-class gesture limit</strong> due to the Arduino Nano's 32 KB SRAM</li><li><strong>Simulation only</strong>: not yet validated on physical hardware</li></ul> Future improvements: add camera-based object detection for dynamic pick-and-place, use federated learning for personalized gesture models, integrate SLAM for autonomous navigation, and port to physical hardware.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q13</span>
+          <span class="q-text">What is the Power Spectral Density and why did you compute it?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">Power Spectral Density (PSD) describes how the power of a signal is distributed across frequencies. It is computed as:
+          <div class="formula">P[k] = (1/N)|X[k]|², k = 0, 1, ..., N_FFT/2 - 1</div>
+          We compute PSD because gestures have characteristic energy distributions at specific frequencies. For instance, a fast circular gesture has more energy at higher frequencies than a slow up-down gesture. PSD features extracted from each IMU axis form the spectral portion of our 117-feature vector, giving the classifier discriminative frequency-domain information.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggle(this)">
+          <span class="q-num">Q14</span>
+          <span class="q-text">Why did you use Bluetooth Low Energy (BLE) instead of Wi-Fi?</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="qa-a">BLE was chosen because: <ul><li>Much lower power consumption than Wi-Fi — critical for wearable battery life</li><li>Sufficient data throughput for low-bandwidth sensor data (serial byte streams)</li><li>The Arduino Nano 33 BLE Sense has built-in BLE support</li><li>Simpler pairing and connection management for embedded systems</li></ul> Wi-Fi would offer greater range and bandwidth but at significantly higher power cost, requiring larger batteries or frequent charging — impractical for a glove-based wearable.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======== IoT ======== -->
+<div id="iot" class="section">
+  <h2>IoT Protocol & Architecture Questions</h2>
+  <div class="count-badge">30 questions</div>
+
+  <div class="qa-category">
+    <div class="cat-header"><span class="cat-badge iot">MQTT</span></div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q1</span>
+        <span class="q-text">What is MQTT and how does it work?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">MQTT (Message Queuing Telemetry Transport) is a lightweight publish-subscribe messaging protocol designed for constrained IoT devices. A <strong>broker</strong> (e.g., Mosquitto) sits at the center. <strong>Publishers</strong> send messages to named topics (e.g., <code>sensor/temperature</code>). <strong>Subscribers</strong> register interest in topics and receive matching messages. The broker decouples publishers from subscribers — they never communicate directly. MQTT uses TCP for reliable delivery and operates on port 1883 (plain) or 8883 (TLS).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q2</span>
+        <span class="q-text">What are MQTT QoS levels? Explain each.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">MQTT has three Quality of Service levels:
+        <ul>
+          <li><strong>QoS 0 (At most once)</strong>: Fire and forget. Message sent once, no acknowledgment. May be lost. Lowest overhead. Good for non-critical sensor readings.</li>
+          <li><strong>QoS 1 (At least once)</strong>: Message delivered at least once. Sender retransmits until PUBACK received. Message may be duplicated. Used for important updates.</li>
+          <li><strong>QoS 2 (Exactly once)</strong>: Four-way handshake (PUBLISH → PUBREC → PUBREL → PUBCOMP). Guaranteed exactly once delivery. Highest overhead. Used for billing or critical commands.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q3</span>
+        <span class="q-text">What is the retain flag in MQTT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">When a message is published with the <strong>retain flag = true</strong>, the broker stores the last retained message for that topic. Any new subscriber immediately receives this retained message upon subscribing, even if no new message has been published. This is useful for status topics (e.g., device last known state) so that new subscribers don't need to wait for the next publication.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q4</span>
+        <span class="q-text">What is the LWT (Last Will and Testament) in MQTT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">LWT is a message pre-configured when a client connects to the broker. If the client disconnects unexpectedly (network failure, power loss) without sending a clean DISCONNECT packet, the broker automatically publishes the LWT message to a specified topic. This allows other subscribers to be notified of the client's unexpected departure — useful for device health monitoring in IoT systems.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q5</span>
+        <span class="q-text">Compare MQTT with HTTP for IoT applications.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">
+        <ul>
+          <li><strong>Protocol type</strong>: MQTT is pub-sub; HTTP is request-response</li>
+          <li><strong>Overhead</strong>: MQTT headers start at 2 bytes; HTTP headers can be kilobytes</li>
+          <li><strong>Connection</strong>: MQTT maintains a persistent TCP connection; HTTP is typically stateless</li>
+          <li><strong>Power</strong>: MQTT is far more power-efficient for intermittent IoT sensors</li>
+          <li><strong>Real-time</strong>: MQTT pushes data instantly; HTTP requires polling</li>
+          <li><strong>Use case</strong>: MQTT for sensor telemetry, alerts; HTTP/REST for configuration APIs, web dashboards</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q6</span>
+        <span class="q-text">What is CoAP and how does it differ from MQTT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">CoAP (Constrained Application Protocol) is a request-response protocol designed for IoT, running over UDP rather than TCP. Key differences from MQTT:
+        <ul>
+          <li><strong>Transport</strong>: CoAP uses UDP (with optional reliability layer); MQTT uses TCP</li>
+          <li><strong>Model</strong>: CoAP is REST-like (GET/POST/PUT/DELETE); MQTT is pub-sub</li>
+          <li><strong>Overhead</strong>: CoAP has a 4-byte fixed header, similar to MQTT's minimum</li>
+          <li><strong>Multicast</strong>: CoAP supports multicast; MQTT does not natively</li>
+          <li><strong>Use case</strong>: CoAP for actuator control (device-to-device); MQTT for sensor telemetry to broker</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q7</span>
+        <span class="q-text">What is HTTP and explain its request-response cycle.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">HTTP (HyperText Transfer Protocol) is a stateless application-layer protocol. A client sends a <strong>request</strong> containing: method (GET, POST, PUT, DELETE), URL, headers, optional body. The server processes it and returns a <strong>response</strong>: status code (200 OK, 404 Not Found, 500 Internal Error), headers, and optional body. In IoT, HTTP/REST APIs are used for device management portals, firmware OTA updates, and retrieving historical sensor data from dashboards. HTTP/2 introduced multiplexing over a single connection; HTTP/3 uses QUIC (UDP-based) for lower latency.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q8</span>
+        <span class="q-text">What is WebSocket and when would you use it over MQTT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">WebSocket provides a <strong>full-duplex, persistent TCP connection</strong> between a browser client and server, established via an HTTP upgrade handshake. Unlike HTTP's request-response, either side can send data at any time. Use WebSocket over MQTT when: the client is a browser (browsers cannot natively run MQTT over TCP, but MQTT over WebSocket is supported), or when you need direct two-way real-time communication without a broker. MQTT itself can run over WebSocket as transport (port 9001).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q9</span>
+        <span class="q-text">What is the difference between edge computing and cloud computing in IoT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Cloud computing</strong>: data sent to remote data centers for processing. High latency (50–200 ms+), high bandwidth cost, powerful compute available, not real-time. <strong>Edge computing</strong>: processing done locally at or near the sensor/device. Low latency (&lt;10 ms), minimal bandwidth, limited compute, supports real-time decisions. In my thesis, TinyML on the Arduino is edge computing — the gesture classification happens on the microcontroller itself, enabling 1 ms inference latency. Fog computing is the intermediate layer between edge and cloud.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q10</span>
+        <span class="q-text">What is AMQP and how does it compare to MQTT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">AMQP (Advanced Message Queuing Protocol) is a feature-rich message queuing protocol used in enterprise systems (e.g., RabbitMQ). Key differences from MQTT: <ul><li><strong>Complexity</strong>: AMQP has exchanges, queues, bindings; MQTT has simple topics</li><li><strong>Message size</strong>: AMQP can handle large enterprise messages; MQTT is optimized for tiny payloads</li><li><strong>Transactions</strong>: AMQP supports transactional messaging; MQTT does not</li><li><strong>Use case</strong>: AMQP for enterprise workflow, financial systems; MQTT for IoT sensor networks with constrained devices</li></ul></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q11</span>
+        <span class="q-text">What is Zigbee and where is it used in IoT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Zigbee is a low-power, low-data-rate wireless protocol based on IEEE 802.15.4, operating in the 2.4 GHz band. It supports <strong>mesh networking</strong> — devices relay messages through each other, extending range. Key properties: range 10–100 m per hop, data rate 250 kbps, ultra low power (years on a battery), supports 65,000+ nodes per network. Used in smart home automation (lights, locks, thermostats), industrial sensor networks, and building automation. Unlike BLE which is point-to-point primarily, Zigbee naturally forms mesh topologies.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q12</span>
+        <span class="q-text">What is LoRaWAN and what makes it suited for wide-area IoT?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">LoRaWAN (Long Range Wide Area Network) is an LPWAN (Low Power Wide Area Network) protocol using chirp spread spectrum modulation. Key features: <ul><li>Range: 2–15 km in open areas</li><li>Data rate: very low (0.3–50 kbps) — suited for small sensor payloads</li><li>Power: devices can run for 10+ years on a battery</li><li>Topology: star-of-stars — end devices connect to gateways which forward to a network server</li></ul> Ideal for agriculture sensors, smart city parking, utility metering, asset tracking — anywhere sensors need to report infrequently over large distances.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q13</span>
+        <span class="q-text">What is OPC-UA and where is it used?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">OPC-UA (Open Platform Communications Unified Architecture) is a machine-to-machine communication standard for industrial automation (Industry 4.0 / IIoT). It provides a platform-independent, secure, reliable way to exchange data between PLCs, SCADA systems, sensors, and enterprise software. Unlike MQTT which is generic, OPC-UA has a semantic information model — it understands machine data structures, addresses nodes hierarchically, and supports both client-server and pub-sub modes. Used in manufacturing plants, robotics cells, and industrial automation where data meaning and security certification matter.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q14</span>
+        <span class="q-text">What is the difference between IPv4 and IPv6 in IoT context?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">IPv4 uses 32-bit addresses (~4.3 billion unique addresses) — nearly exhausted. IPv6 uses 128-bit addresses, providing 3.4 × 10³⁸ addresses — enough for every IoT device imaginable. For IoT: IPv6 is crucial as billions of connected devices need unique addresses. <strong>6LoWPAN</strong> (IPv6 over Low-Power Wireless Personal Area Networks) adapts IPv6 for constrained devices (IEEE 802.15.4), using header compression to fit IPv6 packets into 127-byte 802.15.4 frames. This enables direct IP connectivity for every sensor node.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q15</span>
+        <span class="q-text">What is DDS and how is it relevant to ROS 2?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">DDS (Data Distribution Service) is a real-time pub-sub middleware standard by OMG (Object Management Group). ROS 2 uses DDS as its communication layer — replacing ROS 1's custom TCPROS protocol. DDS provides: quality of service policies (reliability, deadline, lifespan), automatic peer discovery, real-time performance, and deterministic data delivery. This is why ROS 2 is significantly better than ROS 1 for real-time robotic applications. Implementations used include Fast DDS (eProsima), Cyclone DDS, and RTI Connext.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SEMICONDUCTORS ======== -->
+<div id="semiconductor" class="section">
+  <h2>Semiconductor Devices & Electronics</h2>
+  <div class="count-badge">28 questions</div>
+
+  <div class="qa-category">
+    <div class="cat-header"><span class="cat-badge semiconductor">Diodes & Transistors</span></div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q1</span>
+        <span class="q-text">What is a p-n junction and how does it form a diode?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A p-n junction is formed when p-type (holes majority) and n-type (electrons majority) semiconductors are joined. At the junction, electrons from n-side diffuse to p-side and recombine with holes, creating a <strong>depletion region</strong> — a region devoid of free carriers — with a built-in potential (≈0.6–0.7 V for silicon). In <strong>forward bias</strong> (p positive, n negative), the barrier narrows and current flows. In <strong>reverse bias</strong>, the barrier widens and only a tiny leakage current flows until breakdown. This rectifying behavior is the fundamental diode characteristic.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q2</span>
+        <span class="q-text">Explain a half-wave and full-wave rectifier.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Half-wave rectifier</strong>: single diode passes only positive half-cycles of AC. Output is pulsating DC. Ripple frequency = supply frequency (50/60 Hz). Low efficiency (~40.6%). <strong>Full-wave rectifier</strong>: two designs: <ul><li>Center-tap: two diodes, center-tapped transformer. Each diode conducts alternate half-cycles.</li><li>Bridge rectifier: four diodes in bridge configuration. No center tap needed. During positive half-cycle, two diodes conduct; during negative, the other two. </li></ul>Ripple frequency = 2× supply. Efficiency ~81.2%. Output smoothed further with a capacitor filter across the load.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q3</span>
+        <span class="q-text">What is a Zener diode and what is it used for?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A Zener diode is designed to operate in <strong>reverse breakdown</strong> at a precisely controlled voltage (Zener voltage, Vz). Unlike regular diodes, Zener diodes are manufactured to withstand this breakdown condition. When reverse voltage reaches Vz, the diode clamps the voltage at Vz regardless of current (within limits). Used for: <strong>voltage regulation</strong> (stabilizing power supply output), overvoltage protection, and voltage reference circuits. Example: a 5.1 V Zener in series with a resistor from a 9 V supply provides a stable 5.1 V reference.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q4</span>
+        <span class="q-text">Explain BJT transistor types and their operating regions.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">BJT (Bipolar Junction Transistor) comes in NPN and PNP types. In NPN: current flows from collector to emitter when base is positive. Three regions: <ul><li><strong>Cut-off</strong>: Vbe &lt; 0.7 V, transistor OFF, Ic ≈ 0. Used as open switch.</li><li><strong>Active</strong>: Vbe ≈ 0.7 V, Ic = β·Ib. Linear amplification region. β = current gain (typically 20–500).</li><li><strong>Saturation</strong>: Vbe &gt; 0.7 V, Vce ≈ 0.2 V, transistor fully ON. Used as closed switch.</li></ul> In digital electronics, BJTs switch between cut-off and saturation. In analog circuits, they operate in the active region for amplification.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q5</span>
+        <span class="q-text">What is a MOSFET? Compare with BJT.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor) is a voltage-controlled device. Gate voltage controls channel between drain and source through an insulated oxide layer. Types: N-channel (NMOS) and P-channel (PMOS). Comparison with BJT: <ul><li><strong>Control</strong>: MOSFET voltage-controlled (gate draws no current); BJT current-controlled</li><li><strong>Input impedance</strong>: MOSFET very high (GΩ); BJT lower (kΩ)</li><li><strong>Speed</strong>: MOSFET faster switching, preferred in high-frequency power converters and digital ICs</li><li><strong>Power</strong>: MOSFET less drive power; BJT needs base current</li><li><strong>Noise</strong>: BJT lower noise in analog amplifiers</li></ul> MOSFETs dominate in digital CMOS circuits, motor drivers, and switch-mode power supplies.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q6</span>
+        <span class="q-text">What is PWM and how is it used in motor control?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">PWM (Pulse Width Modulation) controls the amount of power delivered to a load by varying the duty cycle of a digital signal. Duty cycle = (on-time / period) × 100%. <strong>Effective voltage = Vcc × duty cycle</strong>. For motor control: a MOSFET H-bridge switches the motor supply voltage at high frequency (e.g., 20 kHz). By varying the duty cycle, the average current through the motor changes, controlling speed. At 50% duty cycle, motor runs at half speed. PWM is also used for servo position control, LED dimming, and DC-DC converters. The motor's inductance acts as a low-pass filter, smoothing the current.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q7</span>
+        <span class="q-text">What is an op-amp and what are its ideal characteristics?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">An op-amp (operational amplifier) is a high-gain differential amplifier with two inputs (inverting –, non-inverting +) and one output. Ideal characteristics: <ul><li>Infinite open-loop gain (A_OL = ∞)</li><li>Infinite input impedance (no input current)</li><li>Zero output impedance (can drive any load)</li><li>Infinite bandwidth</li><li>Zero offset voltage</li></ul> In practice, op-amps are used with negative feedback to create amplifiers, integrators, differentiators, comparators, active filters, and instrumentation amplifiers. The virtual short principle (V+ ≈ V– with negative feedback) simplifies circuit analysis.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q8</span>
+        <span class="q-text">What are DC-DC converters? Explain Buck and Boost converters.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">DC-DC converters change DC voltage levels efficiently using switching. <strong>Buck converter</strong> (step-down): output voltage &lt; input voltage. A MOSFET switch, inductor, diode, and capacitor. When switch is ON, energy stored in inductor; when OFF, inductor releases to load. Vout = D × Vin (D = duty cycle). <strong>Boost converter</strong> (step-up): output voltage &gt; input. When MOSFET is ON, inductor stores energy; when OFF, diode conducts and inductor's EMF adds to Vin. Vout = Vin / (1-D). Both use the inductor's property of opposing current change to convert power with efficiencies &gt;90%. Used in battery-powered devices (e.g., 3.7 V Li-ion battery to 5 V USB output).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q9</span>
+        <span class="q-text">What is an ADC and how does it work?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">An ADC (Analog-to-Digital Converter) converts a continuous analog voltage to a discrete digital value. Key parameters: <ul><li><strong>Resolution</strong>: number of bits (e.g., 10-bit ADC gives 2¹⁰ = 1024 levels). Arduino Nano has a 10-bit ADC.</li><li><strong>Sampling rate</strong>: how many samples per second (Nyquist: must sample at ≥2× signal frequency)</li><li><strong>Reference voltage</strong>: Vref sets the full-scale range</li></ul> Types: SAR (Successive Approximation Register) — common in MCUs; Sigma-Delta — high resolution, used in audio; Flash — very fast but expensive. The ADXL335 flex sensor output is an analog voltage read by the Arduino's ADC to determine tilt angle.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q10</span>
+        <span class="q-text">What is a flex sensor and how does it work electrically?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A flex sensor (used in the thesis: SpectraSymbol 4.5") is a resistive sensor that changes resistance when bent. Internally, it consists of a conductive carbon substrate on a polyester film. When flat, resistance is at its nominal value (~10–25 kΩ for SpectraSymbol). When bent, the carbon layer stretches and resistance increases proportionally to the bend angle (up to ~40–100 kΩ fully bent). Used in a voltage divider circuit with a fixed resistor, the changing resistance produces a varying output voltage read by the MCU's ADC. The bend angle and thus finger flexion can be inferred from this voltage.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q11</span>
+        <span class="q-text">What is a MEMS sensor and how does the ADXL335 work?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">MEMS (Micro-Electro-Mechanical Systems) sensors integrate mechanical structures at the micron scale on silicon chips. The ADXL335 is a MEMS 3-axis accelerometer that uses a tiny proof mass suspended by spring-like structures. When the device accelerates, the proof mass deflects relative to fixed electrodes, changing the capacitance. This capacitance change is converted to a proportional output voltage on the X, Y, Z pins. The ADXL335 is analog output (not digital I2C/SPI), measuring ±3g, which is why its outputs are read via the MCU's ADC.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q12</span>
+        <span class="q-text">What is the difference between a sensor and a transducer?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A <strong>transducer</strong> converts one form of energy to another. A <strong>sensor</strong> specifically detects a physical quantity and converts it to an electrical signal. All sensors are transducers, but not all transducers are sensors. Examples: a microphone is a transducer (sound → electrical) that also functions as a sensor. A flex sensor transduces mechanical deformation to electrical resistance change. An actuator (motor) is a transducer (electrical → mechanical) but not a sensor.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q13</span>
+        <span class="q-text">Explain I2C protocol and its advantages.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">I2C (Inter-Integrated Circuit) is a synchronous, multi-master, multi-slave serial communication protocol using only two wires: <strong>SDA</strong> (data) and <strong>SCL</strong> (clock). Addresses are 7-bit (128 devices) or 10-bit. Master generates clock, initiates transactions with START condition (SDA falls while SCL high), sends address + R/W bit, receives ACK from slave, transfers data, then STOP. Speeds: 100 kbps (standard), 400 kbps (fast), 3.4 Mbps (high-speed). Advantages: only 2 wires for many devices, ACK/NACK for error detection. Disadvantage: slower than SPI, half-duplex, limited distances.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q14</span>
+        <span class="q-text">Explain SPI protocol and compare it with I2C.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">SPI (Serial Peripheral Interface) uses 4 wires: <strong>MOSI</strong> (Master Out Slave In), <strong>MISO</strong> (Master In Slave Out), <strong>SCLK</strong> (clock), <strong>CS/SS</strong> (Chip Select, one per slave). Full-duplex simultaneous transmit and receive. Speeds up to 50+ Mbps. Comparison with I2C: <ul><li><strong>Speed</strong>: SPI faster; I2C slower</li><li><strong>Wires</strong>: SPI needs 4+ (one CS per slave); I2C only 2</li><li><strong>Duplex</strong>: SPI full-duplex; I2C half-duplex</li><li><strong>Addressing</strong>: SPI uses CS pin; I2C uses address bits</li><li><strong>Distance</strong>: SPI better for short PCB traces; I2C better for multi-device boards</li></ul> SPI is used for high-speed peripherals: SD cards, displays, ADCs. I2C for sensors, EEPROMs, real-time clocks.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== EMBEDDED SYSTEMS ======== -->
+<div id="embedded" class="section">
+  <h2>Embedded Systems Questions</h2>
+  <div class="count-badge">28 questions</div>
+
+  <div class="qa-category">
+    <div class="cat-header"><span class="cat-badge embedded">Core Concepts</span></div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q1</span>
+        <span class="q-text">What is an embedded system? Give examples.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">An embedded system is a dedicated computer system designed to perform specific tasks within a larger system, typically with real-time constraints. Key characteristics: <ul><li>Purpose-built (not general-purpose)</li><li>Resource-constrained (limited RAM, flash, power)</li><li>Often real-time requirements</li><li>May run bare-metal (no OS) or RTOS</li></ul> Examples: Arduino Nano (sensor glove in thesis), washing machine controller, ABS braking system, cardiac pacemaker, ATM machine, digital camera, smart thermostat, ECU in automobiles.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q2</span>
+        <span class="q-text">What is the difference between volatile and non-volatile memory?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Volatile memory</strong>: loses data when power is removed. Examples: SRAM (Static RAM — used in MCU for runtime variables, stack), DRAM (Dynamic RAM — used in computers). Fast access. <strong>Non-volatile memory</strong>: retains data without power. Examples: Flash (used for MCU program storage — the 17.9 KB TinyML model is stored in flash), EEPROM (small data storage, survives power cycles), ROM. In the Arduino Nano 33 BLE Sense: 256 KB flash (program + model), 32 KB SRAM (runtime), and some EEPROM for configuration persistence.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q3</span>
+        <span class="q-text">What is an interrupt and what is the difference between hardware and software interrupts?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">An interrupt is an asynchronous signal that causes the CPU to suspend its current task and execute an Interrupt Service Routine (ISR). <strong>Hardware interrupts</strong>: triggered by external events — GPIO pin change, timer overflow, UART data received, ADC conversion complete. The MCU's interrupt controller (e.g., NVIC in ARM Cortex-M) handles priority and vectoring. <strong>Software interrupts</strong>: triggered by CPU instructions (e.g., <code>SWI</code> or <code>INT n</code>), used for system calls or exceptions (divide by zero, undefined instruction). Key principle: ISRs should be as short as possible — set a flag and return; main loop handles the heavy work.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q4</span>
+        <span class="q-text">What is DMA and why is it important in embedded systems?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">DMA (Direct Memory Access) allows peripherals (ADC, UART, SPI) to transfer data directly to/from RAM without CPU involvement. Without DMA, each byte transfer requires a CPU interrupt or polling cycle — wasting CPU cycles on data shuffling. With DMA: the CPU programs the DMA controller with source, destination, and byte count, then continues executing other code. DMA triggers an interrupt only when transfer is complete. Critical for: high-speed ADC sampling (like IMU data at 100 Hz across 9 axes), audio streaming, display refresh, UART bulk transfers. Frees the CPU for signal processing and control logic.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q5</span>
+        <span class="q-text">What is UART and how does it work?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">UART (Universal Asynchronous Receiver Transmitter) is a serial communication protocol using two wires: TX (transmit) and RX (receive). Unlike I2C/SPI, there is no clock signal — both sides must agree on the <strong>baud rate</strong> (bits per second). A frame consists of: 1 start bit (low), 5–9 data bits, optional parity bit, 1–2 stop bits (high). In my thesis, the Arduino Nano 33 BLE Sense communicates with the host computer at <strong>115200 baud</strong> over USB-UART. The Python script reads this serial port and parses gesture labels to trigger ROS 2 service calls. Common baud rates: 9600, 115200, 921600.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q6</span>
+        <span class="q-text">What is debouncing and why is it necessary?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Mechanical switches and flex sensors, when transitioning states, produce multiple rapid transitions (bounce) before settling — a button press may register as 5–20 rapid presses in microseconds. Debouncing eliminates this noise. <strong>Hardware debouncing</strong>: RC circuit (resistor-capacitor filter) smooths the signal. <strong>Software debouncing</strong>: after detecting a transition, ignore input for a fixed period (e.g., 20 ms) before accepting another. In my thesis, thresholding/debouncing was applied to flex sensor readings to prevent a single finger bend from triggering multiple speed adjustments.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q7</span>
+        <span class="q-text">What is a watchdog timer and why is it used?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A watchdog timer (WDT) is a hardware timer that resets the MCU if not periodically "kicked" (reset) by the software. If the main program hangs due to a software bug, infinite loop, or hardware fault, the watchdog timer expires and forces a system reset — recovering the system automatically. Critical in embedded systems that must run unattended (remote sensors, medical devices, industrial controllers). The software must periodically write a specific value to the WDT register to prevent reset. This proves the main loop is running correctly. Without WDT, a stuck program requires manual reset.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q8</span>
+        <span class="q-text">What is the boot process of an embedded system?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">When power is applied: <ul><li>CPU resets to a fixed address (reset vector), typically in flash</li><li><strong>Bootloader</strong> executes first — initializes clock, copies data from flash to RAM (initialized variables), zeroes BSS segment (uninitialized variables)</li><li>Calls <code>main()</code> in the application code</li><li>Application initializes peripherals (GPIO, UART, timers)</li><li>Main loop begins executing</li></ul> For Arduino: a bootloader pre-flashed by manufacturer allows uploading sketches over USB without a programmer. For bare-metal ARM Cortex-M, the vector table at address 0x00000000 contains the initial stack pointer and reset handler address.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q9</span>
+        <span class="q-text">What is sensor fusion and what algorithms are used?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Sensor fusion combines data from multiple sensors to produce estimates more accurate than any single sensor alone. In my thesis, we fuse accelerometer + gyroscope + magnetometer (9-axis) data to characterize gestures. Common fusion algorithms: <ul><li><strong>Complementary filter</strong>: combines gyroscope (good short-term) with accelerometer (good long-term) for tilt: angle = α(angle + gyro·dt) + (1-α)·accel_angle</li><li><strong>Kalman filter</strong>: optimal estimator for linear systems with Gaussian noise. Predict step uses system model; update step incorporates measurements</li><li><strong>Mahony / Madgwick filters</strong>: efficient quaternion-based attitude estimation for IMUs, popular in embedded systems</li></ul></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q10</span>
+        <span class="q-text">What is model quantization and what types exist?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Quantization reduces the numerical precision of model weights/activations to decrease memory and computation. Types: <ul><li><strong>Post-training quantization (PTQ)</strong>: quantize after training. Fast but may lose accuracy. We used this in the thesis — converting float32 to int8 after training on Edge Impulse.</li><li><strong>Quantization-aware training (QAT)</strong>: simulate quantization during training, allowing the model to adapt. Better accuracy recovery.</li><li><strong>Dynamic quantization</strong>: weights quantized statically, activations dynamically at runtime</li><li><strong>Weight-only quantization</strong>: only weights quantized (e.g., to 4-bit)</li></ul> In our system: float32 → int8 reduced flash by 19% and halved inference time with only 0.0012 accuracy loss.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q11</span>
+        <span class="q-text">What is a real-time system? Classify types of real-time constraints.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A real-time system must respond to events within defined time bounds. Types: <ul><li><strong>Hard real-time</strong>: missing a deadline causes catastrophic failure. Example: airbag deployment, aircraft fly-by-wire, cardiac pacemaker. The 1 ms TinyML inference deadline is a hard real-time requirement.</li><li><strong>Firm real-time</strong>: missing a deadline renders the result useless but not catastrophic. Example: video frame decode — a missed frame is dropped.</li><li><strong>Soft real-time</strong>: occasional deadline misses are tolerable with degraded performance. Example: web browsing, video streaming with buffering.</li></ul> My thesis's 100 ms end-to-end latency is a soft real-time requirement for robot control.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q12</span>
+        <span class="q-text">What is the difference between polling and interrupt-driven I/O?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Polling (busy-waiting)</strong>: CPU continuously checks peripheral status registers in a loop. Simple to implement. Wastes CPU cycles — CPU cannot do other work while polling. Suitable for very fast peripherals or when timing is critical and interrupts introduce jitter. <strong>Interrupt-driven I/O</strong>: CPU executes other code; peripheral generates interrupt when ready. ISR services the event. More CPU efficient, enables multitasking. Preferred in most embedded systems. Trade-off: ISR adds context-switch overhead and introduces complexity (shared data, reentrancy). Example: reading UART in a loop (polling) vs. UART Rx interrupt handler filling a ring buffer.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q13</span>
+        <span class="q-text">What is the von Neumann vs Harvard architecture?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Von Neumann</strong>: single shared memory bus for both instructions and data. Simpler but creates a bottleneck (von Neumann bottleneck) — CPU cannot fetch instruction and data simultaneously. Used in general-purpose computers (x86). <strong>Harvard architecture</strong>: separate memory and buses for instructions (flash/ROM) and data (RAM). CPU can fetch next instruction while accessing data simultaneously — higher throughput. Most MCUs (AVR, ARM Cortex-M) use Harvard or modified Harvard architecture. The Arduino Nano's ATmega328 is Harvard; the Nano 33 BLE Sense's nRF52840 (ARM Cortex-M4) is modified Harvard.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q14</span>
+        <span class="q-text">What is Edge Impulse and how did you use it in your thesis?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Edge Impulse is a cloud-based TinyML development platform that provides an end-to-end pipeline: data collection, pre-processing (DSP blocks), model training, and deployment. In my thesis: <ul><li>IMU data was collected using the Arduino Nano 33 BLE Sense and uploaded to Edge Impulse</li><li>A spectral analysis DSP block was configured (16-point FFT, 9 axes, 13 features each)</li><li>A neural network was designed and trained (Dense 20→10→5→7-class Softmax)</li><li>The model was quantized (int8) and compiled with the EON (Edge Optimized Neural) compiler into optimized C++ code</li><li>The generated library was integrated into Arduino sketch for on-device inference</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== RTOS ======== -->
+<div id="rtos" class="section">
+  <h2>RTOS / OS Concepts</h2>
+  <div class="count-badge">26 questions</div>
+
+  <div class="qa-category">
+    <div class="cat-header"><span class="cat-badge rtos">Synchronization Primitives</span></div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q1</span>
+        <span class="q-text">What is a semaphore? Explain binary and counting semaphores.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A semaphore is a synchronization primitive — an integer variable accessed through two atomic operations: <strong>wait (P/down)</strong> — decrements value; if negative, blocks the process; and <strong>signal (V/up)</strong> — increments value, wakes a blocked process. <strong>Binary semaphore</strong>: value is 0 or 1. Acts like a mutex (though conceptually different — can be released by any task). Used for mutual exclusion or signaling between tasks. <strong>Counting semaphore</strong>: value can be 0 to N. Represents the number of available resources. Used when multiple identical resources exist (e.g., 3 serial ports — semaphore initialized to 3; each task acquires one to use). In RTOS like FreeRTOS, semaphores are used to synchronize ISR-to-task signaling.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q2</span>
+        <span class="q-text">What is a mutex? How is it different from a binary semaphore?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A mutex (Mutual Exclusion object) is a locking primitive where only the <strong>owner task</strong> (the task that locked it) can unlock it. This is the key difference from a binary semaphore — a semaphore can be signaled by any task or ISR. Mutex properties: <ul><li><strong>Ownership</strong>: only the locker can unlock</li><li><strong>Priority inheritance</strong>: if a high-priority task waits for a mutex held by a low-priority task, the low-priority task's priority is temporarily raised to prevent priority inversion</li><li><strong>Not usable from ISR</strong> (in FreeRTOS, use semaphores from ISR context instead)</li></ul> Used to protect shared resources: UART, I2C bus, shared memory buffers. A binary semaphore is better for task signaling; mutex for resource protection.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q3</span>
+        <span class="q-text">What is priority inversion and how is it solved?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Priority inversion occurs when a high-priority task is blocked waiting for a resource held by a low-priority task, which itself is preempted by a medium-priority task. The high-priority task effectively runs at the lowest priority. Famous example: Mars Pathfinder 1997 reset due to priority inversion. Solutions: <ul><li><strong>Priority inheritance</strong>: low-priority task temporarily inherits the priority of the waiting high-priority task until it releases the mutex. FreeRTOS mutexes support this.</li><li><strong>Priority ceiling</strong>: mutex has a ceiling priority; any task acquiring it runs at that ceiling priority, preventing preemption by medium-priority tasks</li></ul></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q4</span>
+        <span class="q-text">What is a pipe (named and unnamed) in OS context?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A pipe is a unidirectional IPC (Inter-Process Communication) mechanism — a byte stream from writer to reader. <strong>Unnamed pipe</strong>: exists only in kernel memory, accessible only to related processes (parent-child). Created with <code>pipe()</code> syscall. Example: <code>ls | grep .txt</code> — shell creates a pipe between ls and grep. <strong>Named pipe (FIFO)</strong>: has a filesystem path, accessible by unrelated processes. Created with <code>mkfifo</code>. Persists in filesystem until deleted. Used for IPC between ROS 2 nodes indirectly — ROS 2 uses DDS topics (not raw pipes), but the concept is similar: data flows unidirectionally from publisher to subscriber through a buffer.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q5</span>
+        <span class="q-text">What is deadlock? What are the four necessary conditions?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Deadlock occurs when two or more tasks permanently block each other, each waiting for a resource held by another. Coffman's four necessary conditions (all must hold simultaneously): <ul><li><strong>Mutual exclusion</strong>: resources cannot be shared simultaneously</li><li><strong>Hold and wait</strong>: task holds at least one resource while waiting for more</li><li><strong>No preemption</strong>: resources cannot be forcibly taken</li><li><strong>Circular wait</strong>: circular chain of tasks, each waiting for resource held by next</li></ul> Prevention: break any one condition — e.g., acquire all resources at once (breaks hold-and-wait), or impose global resource ordering (breaks circular wait).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q6</span>
+        <span class="q-text">What is a message queue in RTOS and how does it differ from shared memory?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A message queue is a FIFO buffer used for inter-task communication in an RTOS (e.g., FreeRTOS <code>xQueueCreate</code>). Tasks send messages (structs, integers) and receiving tasks block until a message is available. Safe by design — no shared variable race conditions. <strong>Shared memory</strong>: fastest IPC — processes/tasks read/write a common memory region directly. Requires explicit synchronization (mutex/semaphore) to prevent corruption. Difference: message queues are safe by structure (copy-based); shared memory is zero-copy but requires manual synchronization. In ROS 2, topics are conceptually message queues — publishers push, subscribers receive.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q7</span>
+        <span class="q-text">Explain preemptive vs cooperative scheduling in RTOS.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Preemptive scheduling</strong>: the scheduler can interrupt a running task at any time (typically on timer tick or higher-priority task becoming ready) and switch to a higher-priority task. Used in FreeRTOS. Ensures high-priority tasks run promptly. Requires careful synchronization (mutexes) for shared resources. <strong>Cooperative scheduling</strong>: tasks voluntarily yield control (call <code>taskYIELD()</code> or block on queue/semaphore). No involuntary preemption. Simpler synchronization but poor response if a task doesn't yield. FreeRTOS supports both; preemptive with time-slicing is most common for real-time robotics applications.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q8</span>
+        <span class="q-text">What is the difference between a process and a thread?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Process</strong>: independent execution unit with its own virtual address space, file descriptors, and resources. Isolated from other processes. High overhead to create/switch (fork). IPC required for communication (pipes, sockets, shared memory). <strong>Thread</strong>: lightweight unit of execution within a process. Shares the process's address space (heap, globals) and resources. Lower creation/switch overhead. Communication through shared memory (with synchronization). In Linux (used in ROS 2 host), each ROS 2 node is a process; spinning involves threads internally. In RTOS (FreeRTOS), "tasks" are analogous to threads — all share the same address space.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q9</span>
+        <span class="q-text">What is a race condition? How do you prevent it?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A race condition occurs when the behavior of a system depends on the relative timing/ordering of concurrent operations — typically multiple tasks accessing shared data without synchronization. Example: two tasks both reading and incrementing a counter: Task A reads 5, Task B reads 5, A writes 6, B writes 6 — result is 6 instead of 7. Prevention: <ul><li>Mutex around critical sections</li><li>Atomic operations (single instruction read-modify-write, e.g., ARM LDREX/STREX)</li><li>Disable interrupts around short critical sections (in bare-metal embedded)</li><li>Use message queues for task communication instead of shared variables</li></ul></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q10</span>
+        <span class="q-text">What is FreeRTOS and why is it popular in embedded systems?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">FreeRTOS is a free, open-source real-time operating system kernel for microcontrollers. Features: preemptive/cooperative multitasking, tasks, queues, semaphores, mutexes, software timers, event groups. Popularity reasons: <ul><li>Extremely small footprint (4–9 KB ROM, less than 1 KB RAM minimum)</li><li>Ported to 40+ MCU architectures (ARM Cortex-M, AVR, PIC, ESP32)</li><li>MIT licensed — free for commercial use</li><li>AWS IoT integration (AWS FreeRTOS)</li><li>Well-documented and widely used in industry</li></ul> Alternatives: Zephyr RTOS (Linux Foundation, popular for IoT), Mbed OS, ThreadX (Azure RTOS), VxWorks (safety-critical aviation).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q11</span>
+        <span class="q-text">What is context switching? What is saved during a context switch?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A context switch saves the state of the currently running task and restores the state of the next task to run. Saved context (Task Control Block / TCB): <ul><li>Program Counter (PC) — where to resume execution</li><li>Stack Pointer (SP)</li><li>General-purpose registers (R0–R15 on ARM)</li><li>Processor status/flags register (CPSR)</li><li>FPU registers (if floating-point used)</li></ul> The context is saved to the task's stack. On Cortex-M, hardware automatically saves R0-R3, R12, LR, PC, xPSR on exception entry — reducing ISR entry overhead. RTOS saves the remaining registers. Context switch overhead is typically 1–10 µs on modern MCUs.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q12</span>
+        <span class="q-text">What is a spinlock? When would you use it over a mutex?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A spinlock is a busy-wait lock — the thread continuously loops ("spins") checking if the lock is available. <strong>When to use over mutex</strong>: on multi-core systems when the expected wait time is very short (less than the cost of a context switch). A mutex causes a context switch (expensive: save/restore registers, TLB flush) when blocked; spinning is cheaper if the lock will be released in microseconds. On single-core embedded MCUs, spinlocks are nearly always wrong — they waste CPU cycles without allowing other tasks to run. On multi-core (e.g., Raspberry Pi running ROS 2), spinlocks are used in OS kernels for short critical sections in interrupt handlers.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q13</span>
+        <span class="q-text">What is memory-mapped I/O and how is it used in MCUs?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Memory-mapped I/O assigns peripheral registers to specific addresses in the MCU's memory map, so they are accessed using normal load/store instructions rather than special I/O instructions. Example: on ARM Cortex-M, GPIOA output data register might be at address <code>0x40010C0C</code>. Writing to this address sets or clears GPIO pins. The linker and startup code separate flash (program), SRAM (data/stack/heap), and peripheral address regions. This is why embedded C code like <code>GPIOA->ODR |= (1&lt;&lt;5);</code> directly controls hardware — it's writing to a memory-mapped register address. The HAL (Hardware Abstraction Layer) wraps these accesses in portable functions.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== MCU / MPU ======== -->
+<div id="mcu" class="section">
+  <h2>MCU & MPU Questions</h2>
+  <div class="count-badge">24 questions</div>
+
+  <div class="qa-category">
+    <div class="cat-header"><span class="cat-badge mcu">Architecture & Comparison</span></div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q1</span>
+        <span class="q-text">What is the difference between an MCU and an MPU?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>MCU (Microcontroller Unit)</strong>: integrates CPU, RAM, flash, GPIO, timers, ADC, UART, I2C, SPI — everything on a single chip. Self-contained, low-power, runs bare-metal or RTOS. Examples: Arduino Nano (ATmega328), Arduino Nano 33 BLE Sense (nRF52840). Used in embedded systems with specific I/O tasks. <strong>MPU (Microprocessor Unit)</strong>: CPU only (or CPU + cache). Requires external RAM, storage, and peripherals. High-performance, runs full OS (Linux, Windows). Examples: Raspberry Pi 4 (BCM2711, ARM Cortex-A72), Intel i7. My thesis uses MCUs for wearable gesture control and a Linux computer (MPU-based) for ROS 2.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q2</span>
+        <span class="q-text">Explain the ARM Cortex-M series and their differences.</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">ARM Cortex-M is a family of 32-bit RISC processor cores for embedded systems: <ul><li><strong>Cortex-M0/M0+</strong>: simplest, lowest power. Thumb-2 instruction set subset. Used in ultra-low-power IoT (nRF51).</li><li><strong>Cortex-M3</strong>: adds hardware divide, bit-banding, more instructions. STM32F1 series.</li><li><strong>Cortex-M4</strong>: adds DSP instructions and optional FPU (single-precision). nRF52840 (Nano 33 BLE Sense uses this). Good for signal processing like FFT.</li><li><strong>Cortex-M7</strong>: dual-issue pipeline, optional double-precision FPU, L1 cache, TCM. STM32H7. Best performance for TinyML inference.</li><li><strong>Cortex-M33</strong>: M3 successor with TrustZone security extensions. nRF9160.</li></ul></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q3</span>
+        <span class="q-text">What is the nRF52840 and why is it suitable for wearable BLE applications?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">The nRF52840 (by Nordic Semiconductor) is the MCU in the Arduino Nano 33 BLE Sense. Key features: ARM Cortex-M4F at 64 MHz, 1 MB flash, 256 KB RAM, hardware BLE 5.0 + Bluetooth Mesh + ANT + NFC + IEEE 802.15.4, hardware AES-128 encryption, USB 2.0 FS. Suitable for wearables because: <ul><li>BLE 5.0 built-in — no external BLE module needed, reduces size and cost</li><li>Low power modes (down to 0.4 µA system-off with RAM retention)</li><li>Cortex-M4F with FPU accelerates DSP and FFT computations</li><li>Sufficient flash (1 MB) for TinyML models (our int8 model: 17.9 KB)</li><li>Compact QFN package</li></ul></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q4</span>
+        <span class="q-text">What is RISC vs CISC architecture?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>RISC (Reduced Instruction Set Computer)</strong>: small set of simple, fixed-length instructions. Each instruction executes in one clock cycle (ideally). Load/store architecture — only load/store instructions access memory. Examples: ARM, MIPS, RISC-V. Advantages: simpler hardware, easier pipelining, lower power. <strong>CISC (Complex Instruction Set Computer)</strong>: large set of complex, variable-length instructions. Single instruction can perform multi-step operations (e.g., <code>MOVS [mem], [reg]</code> reads, modifies, writes memory). Examples: x86, x86-64. Advantages: denser code, fewer instructions for complex operations. Modern x86 CPUs internally translate CISC instructions to RISC-like micro-ops. ARM (used in all Arduino cores) is RISC.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q5</span>
+        <span class="q-text">What is the difference between Arduino and Raspberry Pi? When to use which?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Arduino</strong>: MCU-based (ATmega328 / nRF52840). Real-time, bare-metal or RTOS. Direct GPIO control, no OS overhead. Deterministic timing. Limited compute. Use for: sensor reading, PWM motor control, real-time control loops, BLE communication, TinyML inference. <strong>Raspberry Pi</strong>: MPU-based (ARM Cortex-A, Linux OS). High compute, runs Python/C++ programs, camera, networking, USB, display. Non-real-time (Linux scheduler adds jitter). Use for: ROS 2 host, image processing, web servers, data logging. In my thesis: Arduino handles real-time sensor fusion and TinyML; the Linux computer (like a PC or RPi) runs ROS 2, MoveIt 2, and Gazebo.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q6</span>
+        <span class="q-text">What is an FPGA and how does it differ from an MCU?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">FPGA (Field Programmable Gate Array) is a reconfigurable hardware device — arrays of logic blocks, flip-flops, and interconnects programmed using HDL (VHDL or Verilog). Unlike MCUs which execute sequential instructions, FPGAs implement hardware directly — true parallelism. Advantages over MCU: deterministic sub-nanosecond timing, massively parallel operations, custom digital circuits. Disadvantages: complex to program (HDL not C), expensive, high power compared to MCU. Use cases: high-speed signal processing (e.g., real-time FFT at GHz), motor control with precise PWM, protocol bridging, custom AI accelerators. For our thesis's 16-point FFT, an MCU suffices; for 1024-point real-time FFT on multiple channels, FPGA would be preferred.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q7</span>
+        <span class="q-text">What is the role of a bootloader in an MCU?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A bootloader is a small program stored in a protected flash region that: <ul><li>Executes on reset before the main application</li><li>Initializes clock, stack pointer, copies initialized data from flash to RAM</li><li>Optionally: provides a firmware update mechanism (DFU — Device Firmware Upgrade) over UART, USB, or BLE</li><li>Verifies application integrity (CRC, signature) for security</li><li>Jumps to main application entry point</li></ul> Arduino boards have a bootloader that listens on USB-UART at startup for a few seconds — allowing sketch upload via the Arduino IDE without a hardware programmer. The nRF52840 DFU bootloader enables OTA (Over-the-Air) firmware updates via BLE.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q8</span>
+        <span class="q-text">What is JTAG and what is it used for?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">JTAG (Joint Test Action Group, IEEE 1149.1) is a hardware debugging and testing interface. Uses 4–5 pins: <strong>TDI</strong> (data in), <strong>TDO</strong> (data out), <strong>TCK</strong> (clock), <strong>TMS</strong> (mode select), optional TRST (reset). Applications: <ul><li>Boundary scan testing — testing solder joints and PCB connectivity in manufacturing</li><li>Flash programming — burning firmware directly into MCU flash without a bootloader</li><li>Hardware debugging — setting breakpoints, stepping through code, inspecting registers and memory using a debugger (GDB + OpenOCD + JTAG probe like J-Link or ST-LINK)</li></ul> SWD (Serial Wire Debug) is a 2-pin ARM-specific alternative to JTAG, commonly used on Cortex-M MCUs. More pins available for I/O on small packages.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q9</span>
+        <span class="q-text">What are GPIO pins and how are they configured in MCUs?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">GPIO (General Purpose Input/Output) pins are configurable digital I/O pins. Configuration options: <ul><li><strong>Input</strong>: read digital level (high/low). May have pull-up or pull-down resistor enabled</li><li><strong>Output push-pull</strong>: drives both high (VCC) and low (GND) — standard digital output</li><li><strong>Output open-drain</strong>: only pulls low; high state is floating (external pull-up needed). Used in I2C, wired-AND applications</li><li><strong>Alternate function</strong>: pin used by a peripheral (UART TX, SPI MOSI, PWM output, ADC input)</li><li><strong>Analog</strong>: disconnects digital input buffer, connects to ADC</li></ul> Configuration done via GPIO mode/output type/speed/pull registers (on STM32) or DDR/PORT registers (on AVR).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q10</span>
+        <span class="q-text">What is the significance of the clock system in an MCU?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">The clock system is the heartbeat of the MCU — every operation (instruction execution, peripheral timing, ADC sampling, UART bit timing) is synchronized to it. Components: <ul><li><strong>HSE</strong> (High-Speed External): crystal oscillator, precise frequency reference (e.g., 8 MHz crystal)</li><li><strong>HSI</strong> (High-Speed Internal): RC oscillator, less accurate (±1–2%), no external component needed</li><li><strong>PLL</strong> (Phase-Locked Loop): multiplies a lower clock to achieve higher CPU frequencies (e.g., 8 MHz × 8 = 64 MHz for nRF52840)</li><li><strong>Clock dividers</strong>: scale down for lower-power peripherals</li></ul> Reducing clock frequency saves power proportionally. The nRF52840 runs at 64 MHz during BLE activity and can drop to 32 kHz in sleep modes.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q11</span>
+        <span class="q-text">What is the ESP32 and how does it compare to the Arduino Nano 33 BLE Sense?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">ESP32 (Espressif) is a dual-core 240 MHz Xtensa LX6 MCU with built-in Wi-Fi (802.11b/g/n) and Bluetooth 4.2/BLE, 520 KB SRAM, 4 MB+ flash, 34 GPIO, 18 ADC channels, hardware PWM, I2C, SPI, UART. Comparison with Nano 33 BLE Sense: <ul><li><strong>Processing power</strong>: ESP32 faster (240 MHz dual-core vs 64 MHz single-core nRF52840)</li><li><strong>Connectivity</strong>: ESP32 has Wi-Fi; Nano 33 has BLE only</li><li><strong>Sensors</strong>: Nano 33 has built-in IMU, microphone, temperature, proximity; ESP32 has none built-in</li><li><strong>Power</strong>: nRF52840 lower power overall; ESP32 Wi-Fi is power-hungry</li><li><strong>Cost</strong>: ESP32 cheaper (~$3 module)</li></ul> For the thesis's BLE wearable with on-board IMU, Nano 33 BLE Sense was the natural choice.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q12</span>
+        <span class="q-text">What is OTA (Over-the-Air) update and how is it implemented on MCUs?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">OTA update allows firmware to be updated wirelessly (BLE, Wi-Fi, LoRa) without physical access to the device. Implementation requires: <ul><li>Dual flash partitions (A/B): current firmware in slot A, new firmware downloaded to slot B</li><li>Bootloader that validates slot B (CRC/signature check) and boots from it on next reset</li><li>If new firmware fails (health check timeout), bootloader falls back to slot A</li></ul> On nRF52840 (Nano 33 BLE Sense): Nordic's BLE DFU (Device Firmware Upgrade) protocol over BLE handles OTA. On ESP32: Arduino OTA or ESP-IDF OTA with dual partition table. Critical for deployed IoT devices where physical access is expensive (e.g., smart meters, remote sensors).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== ROBOTICS ======== -->
+<div id="robotics" class="section">
+  <h2>Robotics Questions</h2>
+  <div class="count-badge">30 questions</div>
+
+  <div class="qa-category">
+    <div class="cat-header"><span class="cat-badge robotics">Fundamentals</span></div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q1</span>
+        <span class="q-text">What is a degree of freedom (DOF) in robotics?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Degree of Freedom refers to the number of independent parameters that define the configuration of a mechanical system. A rigid body in 3D space has 6 DOF: 3 translational (X, Y, Z) and 3 rotational (roll, pitch, yaw). A robotic arm with 7 DOF (like the Kinova Gen3) has one more DOF than the minimum 6 required to position and orient the end-effector anywhere in reachable space. This extra DOF is called <strong>redundancy</strong> — it allows the arm to adopt multiple configurations for the same end-effector pose, enabling obstacle avoidance and singularity avoidance. The left-hand glove in my thesis maps hand orientation (2 effective DOF — pitch and roll) to 4 discrete motion commands for the mobile base.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q2</span>
+        <span class="q-text">What is forward kinematics vs inverse kinematics?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Forward Kinematics (FK)</strong>: given joint angles (θ1, θ2, ..., θn), compute the end-effector position and orientation in Cartesian space. Deterministic, always has a unique solution. Uses transformation matrices (DH parameters). <strong>Inverse Kinematics (IK)</strong>: given a desired end-effector pose (position + orientation), compute joint angles. May have: multiple solutions (redundant arm), no solution (outside workspace), or singularities (infinite solutions). IK is computationally harder. Solved by: analytical methods (closed-form, fast), numerical methods (Jacobian pseudoinverse, Newton-Raphson, slower), or sampling-based. MoveIt 2 uses the KDL IK solver for the Kinova Gen3, with a 0.2 s timeout.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q3</span>
+        <span class="q-text">What are the Denavit-Hartenberg (DH) parameters?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">DH parameters are a systematic convention for describing robot kinematics using 4 parameters per joint: <ul><li><strong>θ (theta)</strong>: joint angle — rotation about z-axis (variable for revolute joints)</li><li><strong>d</strong>: link offset — translation along z-axis (variable for prismatic joints)</li><li><strong>a</strong>: link length — translation along x-axis</li><li><strong>α (alpha)</strong>: link twist — rotation about x-axis</li></ul> Each joint's transformation matrix uses these 4 parameters. Multiplying all joint transforms gives the end-effector transform in the base frame — forward kinematics. Standardized DH parameters allow robotic software like MoveIt to describe any serial manipulator.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q4</span>
+        <span class="q-text">What is the Jacobian matrix in robotics?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">The Jacobian J maps joint velocities (θ̇) to end-effector velocity (ẋ): <strong>ẋ = J(θ) · θ̇</strong>. It is an m×n matrix (m = task space DOF, n = joint DOF). Applications: <ul><li>Velocity control: compute joint velocities for desired end-effector velocity</li><li>Force/torque mapping: τ = Jᵀ · F (joint torques for end-effector force)</li><li>Singularity detection: when det(J) = 0, rank drops — some end-effector motions become impossible (singular configuration). The Kinova Gen3's home-pose dependency in my thesis relates to avoiding kinematic singularities.</li><li>IK via Jacobian pseudoinverse: θ̇ = J⁺ · ẋ</li></ul></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q5</span>
+        <span class="q-text">What is SLAM and how does it work?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">SLAM (Simultaneous Localization and Mapping) is the problem of building a map of an unknown environment while simultaneously tracking the robot's location within it — a chicken-and-egg problem since you need the map to localize, and localization to map. Approaches: <ul><li><strong>EKF-SLAM</strong>: Extended Kalman Filter estimates robot pose and landmark positions jointly. Computationally expensive (O(n²) in landmarks).</li><li><strong>Particle filter SLAM</strong>: GMapping — uses laser scan matching with particle filter. Common in ROS.</li><li><strong>Graph-based SLAM</strong>: Cartographer, RTAB-Map — builds a pose graph, optimizes globally. Best for loop closure detection.</li></ul> In my thesis, I suggest SLAM (RTAB-Map) as a future enhancement to enable hybrid autonomous-gesture navigation.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q6</span>
+        <span class="q-text">What is a mobile manipulator and what are its applications?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A mobile manipulator combines a mobile base (wheeled, tracked, or legged) with a robotic arm. This combines locomotion (navigation) with manipulation (grasping, placing). Applications: <ul><li><strong>Industrial</strong>: flexible assembly, collaborative robot cells, warehouse automation</li><li><strong>Healthcare</strong>: patient care assistance, drug delivery, disinfection in hospitals</li><li><strong>Hazardous environments</strong>: bomb disposal, nuclear waste handling, coal mine inspection</li><li><strong>Search and rescue</strong>: debris removal, victim assistance in disaster zones</li><li><strong>Service robotics</strong>: hotel/restaurant service, retail restocking</li></ul> My thesis uses a custom differential-drive mobile base + Kinova Gen3 7-DOF arm, simulated in Gazebo.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q7</span>
+        <span class="q-text">What is differential drive and how is it controlled?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Differential drive uses two independently controlled wheels on the same axis. Robot motion is determined by the relative speeds of left (vL) and right (vR) wheels. <strong>Linear velocity</strong>: v = (vR + vL) / 2. <strong>Angular velocity</strong>: ω = (vR - vL) / L (L = wheel separation). Behaviors: vL = vR → straight; vL > vR → turns right; vR > vL → turns left; vL = -vR → spins in place. In ROS, the <code>/cmd_vel</code> Twist message carries linear.x (v) and angular.z (ω) — the differential drive plugin converts these to individual wheel velocities. The robot in my thesis uses a 2-rear-wheel differential drive with a front caster for stability.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q8</span>
+        <span class="q-text">What is RRT and how does it work for motion planning?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">RRT (Rapidly-exploring Random Tree) is a sampling-based motion planning algorithm. Algorithm: <ul><li>Start tree from initial configuration</li><li>Sample a random configuration q_rand in the configuration space</li><li>Find nearest tree node q_near</li><li>Extend tree from q_near toward q_rand by step size δ → new node q_new</li><li>Check q_new for collisions; if collision-free, add to tree</li><li>Repeat until goal is reached or max iterations exceeded</li></ul> <strong>RRTConnect</strong>: bidirectional — grows trees from both start and goal simultaneously, meeting in the middle. Much faster in practice. Used in MoveIt 2 as an OMPL planner. Probabilistically complete — will find a solution if one exists given enough time.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q9</span>
+        <span class="q-text">What is a PID controller and how is it tuned?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">PID (Proportional-Integral-Derivative) controller computes a control output based on the error e(t) = setpoint - measurement:
+        <div class="formula">u(t) = Kp·e(t) + Ki·∫e(t)dt + Kd·de(t)/dt</div>
+        <ul>
+          <li><strong>Kp</strong>: proportional — reduces error proportionally. High Kp → fast response, oscillation</li>
+          <li><strong>Ki</strong>: integral — eliminates steady-state error. High Ki → overshoot, instability</li>
+          <li><strong>Kd</strong>: derivative — damps oscillation, predicts future error. High Kd → noise sensitivity</li>
+        </ul>
+        Tuning methods: Ziegler-Nichols (increase Kp until oscillation, then scale), trial-and-error, auto-tune, model-based. Used in robot joint velocity/position control, motor speed control, and line-following robots.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q10</span>
+        <span class="q-text">What is odometry and what causes odometry drift?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Odometry estimates a robot's current position and orientation by integrating wheel encoder measurements over time. From wheel tick counts, compute velocity, then integrate: position = ∫v·dt. Drift causes: <ul><li><strong>Wheel slip</strong>: wheels slip on smooth or wet surfaces</li><li><strong>Uneven terrain</strong>: wheels compress unevenly on soft ground</li><li><strong>Encoder resolution</strong>: quantization error accumulates</li><li><strong>Integration drift</strong>: small errors compound over time (unbounded)</li><li><strong>Wheel diameter mismatch</strong>: asymmetric wear causes systematic error</li></ul> Corrected by: fusing with IMU (complementary/Kalman filter), GPS (outdoor), visual odometry (camera), or SLAM loop closures. ROS 2's <code>robot_localization</code> package provides EKF fusion of odometry + IMU.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q11</span>
+        <span class="q-text">What is the difference between collaborative robots (cobots) and industrial robots?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a"><strong>Industrial robots</strong>: designed for speed and precision in caged environments, away from humans. High payload, high speed, no safety sensing. Require safety cages/fences (ISO 10218). Examples: FANUC, KUKA, ABB. <strong>Collaborative robots (cobots)</strong>: designed to work safely alongside humans. Have: force/torque sensing (detect collisions and stop immediately), rounded smooth designs, lower speeds, limited payload, no cages required. Standards: ISO/TS 15066. Examples: Universal Robots (UR3/5/10), Kinova Gen3 (used in my thesis — designed as a cobot for assistive robotics). The Kinova Gen3 is chosen because of its lightweight (8 kg), torque-sensing joints, and suitability for human-safe HRI research.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q12</span>
+        <span class="q-text">What is a quaternion and why is it used for orientation representation?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">A quaternion represents 3D orientation as q = (w, x, y, z) — a unit quaternion with w² + x² + y² + z² = 1. Advantages over Euler angles: <ul><li>No gimbal lock (Euler angles lose a DOF when two axes align)</li><li>Smooth interpolation (SLERP — Spherical Linear Interpolation)</li><li>Numerically stable for compounding rotations</li><li>Compact (4 values vs 9 for rotation matrix)</li></ul> Disadvantages: non-intuitive, double cover (q and -q represent the same rotation). ROS 2 uses quaternions for all orientation data in <code>geometry_msgs/Pose</code> messages and TF transforms. The MoveIt 2 goal poses in my thesis are specified as quaternions internally.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q13</span>
+        <span class="q-text">What is Gazebo and what is its role in robot simulation?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">Gazebo is an open-source 3D robot simulator that provides: <ul><li>Physics simulation (ODE, Bullet, DART, Simbody engines) — gravity, friction, collisions, inertia</li><li>Sensor simulation — cameras, LIDAR, IMU, GPS with realistic noise models</li><li>Plugin system for custom controllers and sensors</li><li>ROS/ROS 2 integration via <code>ros_gz_bridge</code> (used in my thesis)</li></ul> Gazebo Harmonic is the latest version (2023+), succeeding Gazebo Classic (Gazebo 11). In my thesis, the differential-drive mobile base is physically simulated in Gazebo while the Kinova Gen3 is visualized in RViz. Simulation allows rapid prototyping without damaging hardware.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q14</span>
+        <span class="q-text">What is the URDF format and how is it used in ROS?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">URDF (Unified Robot Description Format) is an XML format that describes a robot's physical structure: links (rigid bodies) with inertial, visual, and collision properties, and joints (revolute, prismatic, fixed) connecting links. In ROS 2: <ul><li>The robot_description parameter holds the URDF string</li><li><code>robot_state_publisher</code> reads URDF and publishes TF frames for each link</li><li>Gazebo loads URDF (often via xacro macros) to spawn the robot model</li><li>MoveIt 2 uses URDF + SRDF (Semantic Robot Description Format) for planning groups and allowed collisions</li></ul> In my thesis, both the custom mobile base and Kinova Gen3 have URDF definitions that define their physical parameters and joint limits.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="q-num">Q15</span>
+        <span class="q-text">What is human-robot interaction (HRI) and what makes a good HRI system?</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="qa-a">HRI studies the design, evaluation, and implementation of systems for humans to interact effectively with robots. Properties of a good HRI system: <ul><li><strong>Intuitiveness</strong>: minimal training required; natural mappings (gesture → motion)</li><li><strong>Low latency</strong>: &lt;150 ms to feel responsive to humans</li><li><strong>Reliability</strong>: consistent recognition across users, environments, and conditions</li><li><strong>Safety</strong>: fail-safe behavior (stop on loss of signal, collision avoidance)</li><li><strong>Adaptability</strong>: handles user variation in size, speed, experience</li><li><strong>Cognitive load</strong>: minimizes mental effort — bimanual control leverages natural motor patterns</li></ul> My thesis addresses all these: gesture-based (intuitive), 1 ms inference + &lt;100 ms end-to-end (low latency), 99.9% accuracy (reliable), dead zones and collision avoidance (safe), bimanual (low cognitive load).</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggle(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.qa-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
